@@ -1,54 +1,272 @@
 <!DOCTYPE html>
-<html>
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-</head>
-
-<body>
-  
-</body>
-
-</html><!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body { font-family: sans-serif; margin: 0; padding: 0; background: #fff; color: #333; }
-        header { padding: 40px; text-align: center; border-bottom: 1px solid #eee; }
-        h1 { font-size: 2rem; }
-        section { padding: 20px; text-align: center; }
-        .gallery-item { margin-bottom: 40px; }
-        .gallery-item img { width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h2 { border-bottom: 2px solid #333; display: inline-block; padding-bottom: 5px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>צייד הקופונים</title>
+<meta name="claude:search" content="אפליקציה בעברית למציאת קופוני הנחה וקודי הנחה. בוחרים חנות (אלי אקספרס, אמזון, איביי, טמו, שיין, עליבאבא, חנויות ישראליות, וולט, משלוחה ועוד) או מקלידים חיפוש חופשי, והאפליקציה מחפשת ברשת קופונים עדכניים ומציגה אותם ככרטיסי קופון עם אחוז ההנחה, סכום מינימום, תוקף וקישור למקור. דומה לאתרי קופונים כמו Honey או RetailMeNot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#120a0d);--ink:light-dark(#1a1214,#f6eef0);--mut:light-dark(#6b5d61,#b8a8ad);
+--red:#e3143c;--red2:light-dark(#b80f30,#ff4d6d);--yel:#ffd21f;--card:light-dark(#fff,#1e1216);--line:light-dark(#ecdfe2,#3a262c);--soft:light-dark(#fff3f5,#24141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:var(--red2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.top{background:var(--red);color:#fff;padding:22px 0 30px;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:auto -40px -1px -40px;height:16px;background:radial-gradient(circle at 10px 16px,var(--bg) 8px,transparent 9px) 0 0/20px 16px repeat-x}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.tag{width:40px;height:40px;border-radius:10px;background:var(--yel);color:#1a1214;display:grid;place-items:center;font-size:22px;transform:rotate(-8deg)}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:22px 0 8px;font-weight:800}
+.sub{margin:0 0 20px;font-size:17px;opacity:.95;max-width:62ch}
+form.search{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px;max-width:760px;box-shadow:0 10px 30px #0003}
+form.search input{flex:1;border:0;outline:0;padding:12px 14px;font-size:17px;background:transparent;color:#1a1214}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:44px;font-weight:700;cursor:pointer;background:var(--yel);color:#1a1214}
+.btn:focus-visible,.chip:focus-visible,.store:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}
+.hints button{background:#ffffff26;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+main{padding:26px 0 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filter{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;width:100%;max-width:360px;font-size:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.store{display:flex;align-items:center;gap:10px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:start;min-height:56px}
+.store:hover{border-color:var(--red)}
+.store[aria-current=true]{border-color:var(--red);background:var(--soft)}
+.logo{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.store b{display:block;font-weight:700;font-size:15px;line-height:1.2}
+.store small{color:var(--mut);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+#results{position:sticky;top:14px}
+@media(max-width:900px){#results{position:static}}
+.panel{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:18px}
+.panel h2{margin:0 0 4px;font-size:26px;line-height:1.15}
+.meta{color:var(--mut);font-size:14px;margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.links a{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;color:var(--ink);background:var(--soft)}
+.coupon{display:grid;grid-template-columns:110px minmax(0,1fr);border-radius:14px;overflow:hidden;margin:12px 0;border:2px solid var(--line);background:var(--card)}
+.amt{background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;padding:12px 6px;font-weight:800;font-size:22px;line-height:1.1;position:relative;border-left:3px dashed var(--bg)}
+.amt small{display:block;font-size:12px;font-weight:500;opacity:.9;margin-top:4px}
+.body{padding:12px 14px}
+.body h3{margin:0 0 6px;font-size:17px;line-height:1.3}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;font-size:13px}
+.facts span{background:var(--soft);border-radius:6px;padding:2px 8px}
+.code{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.code kbd{font:700 16px/1 ui-monospace,Menlo,monospace;border:2px dashed var(--red);border-radius:8px;padding:9px 12px;letter-spacing:1px;overflow-wrap:anywhere;background:var(--soft)}
+.copy{border:0;border-radius:8px;background:var(--ink);color:var(--bg);padding:9px 14px;min-height:40px;cursor:pointer;font-weight:700}
+.src{font-size:13px;margin-top:6px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.empty .big{font-size:54px;color:var(--red);font-weight:800;line-height:1}
+.loading{padding:20px 4px}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:40%;background:var(--red);border-radius:9px;animation:sl 1.3s infinite ease-in-out}
+@keyframes sl{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}
+.sec{font-size:15px;color:var(--mut);margin:20px 0 10px;font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{border:2px solid var(--line);background:transparent;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.star{background:none;border:0;cursor:pointer;font-size:22px;color:var(--yel);min-width:44px;min-height:44px}
+</style>
 </head>
 <body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><span class="tag">%</span> צייד הקופונים</div>
+  <h1>כל קודי ההנחה, במקום אחד</h1>
+  <p class="sub">בחרו חנות או חפשו כל מקום שתרצו. נחפש ברשת קופונים עדכניים ונראה כמה הנחה כל קופון נותן, מאיזה סכום, עד מתי, ומאיפה הוא הגיע.</p>
+  <form class="search" id="sf" role="search">
+   <input id="q" type="search" placeholder="למשל: נייקי, אוזניות באמזון, פיצה בתל אביב…" aria-label="חיפוש חופשי של קופונים">
+   <button class="btn" type="submit">חפש קופונים</button>
+  </form>
+  <div class="hints" id="hints"></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="layout">
+  <section>
+   <div class="tabs" id="tabs"></div>
+   <input class="filter" id="flt" type="search" placeholder="סינון חנויות ברשימה…" aria-label="סינון חנויות">
+   <div class="grid" id="grid"></div>
+  </section>
+  <section id="results" aria-live="polite">
+   <div class="panel" id="panel"></div>
+  </section>
+ </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const STORES=[
+ ["aliexpress","אלי אקספרס","AliExpress","intl","#e62e04","aliexpress.com"],
+ ["amazon","אמזון","Amazon","intl","#ff9900","amazon.com"],
+ ["ebay","איביי","eBay","intl","#0064d2","ebay.com"],
+ ["temu","טמו","Temu","intl","#fb7701","temu.com"],
+ ["shein","שיין","SHEIN","intl","#222222","shein.com"],
+ ["alibaba","עליבאבא","Alibaba","intl","#ff6a00","alibaba.com"],
+ ["iherb","אייהרב","iHerb","intl","#458500","il.iherb.com"],
+ ["asos","אסוס","ASOS","intl","#2d2d2d","asos.com"],
+ ["next","נקסט","Next","intl","#111111","next.co.il"],
+ ["banggood","בנגוד","Banggood","intl","#ff6e26","banggood.com"],
+ ["etsy","אטסי","Etsy","intl","#f1641e","etsy.com"],
+ ["wish","וויש","Wish","intl","#2fb7ec","wish.com"],
+ ["walmart","וולמארט","Walmart","intl","#0071ce","walmart.com"],
+ ["dhgate","די אייץ' גייט","DHgate","intl","#f37022","dhgate.com"],
+ ["zaful","זאפול","Zaful","intl","#d13b55","zaful.com"],
+ ["booking","בוקינג","Booking.com","intl","#003580","booking.com"],
+ ["ksp","KSP","KSP","il","#e30613","ksp.co.il"],
+ ["ivory","אייבורי","Ivory","il","#1d3f8f","ivory.co.il"],
+ ["bug","באג","Bug","il","#e2001a","bug.co.il"],
+ ["superpharm","סופר-פארם","Super-Pharm","il","#d6001c","shop.super-pharm.co.il"],
+ ["shufersal","שופרסל","Shufersal","il","#e2231a","shufersal.co.il"],
+ ["ramilevy","רמי לוי","Rami Levy","il","#004b93","rami-levy.co.il"],
+ ["terminalx","טרמינל X","Terminal X","il","#000000","terminalx.com"],
+ ["castro","קסטרו","Castro","il","#333333","castro.com"],
+ ["fox","פוקס","Fox","il","#d4145a","fox.co.il"],
+ ["golf","גולף","Golf","il","#1f4e79","golf-il.co.il"],
+ ["factory54","פקטורי 54","Factory 54","il","#111111","factory54.co.il"],
+ ["zara","זארה","Zara","il","#000000","zara.com/il"],
+ ["hm","H&M","H&M Israel","il","#e50010","hm.com"],
+ ["adika","עדיקה","Adika","il","#ff4f8b","adika.com"],
+ ["lastprice","לאסט פרייס","Last Price","il","#f39200","lastprice.co.il"],
+ ["ace","אייס","ACE","il","#e30613","ace.co.il"],
+ ["ikea","איקאה","IKEA Israel","il","#0058a3","ikea.co.il"],
+ ["steimatzky","סטימצקי","Steimatzky","il","#00843d","steimatzky.co.il"],
+ ["wolt","וולט","Wolt","food","#009de0","wolt.com"],
+ ["10bis","תן ביס","10bis","food","#ff6b00","10bis.co.il"],
+ ["mishloha","משלוחה","Mishloha","food","#e4002b","mishloha.co.il"],
+ ["dominos","דומינו'ס","Domino's Israel","food","#006491","dominos.co.il"],
+ ["pizzahut","פיצה האט","Pizza Hut Israel","food","#c8102e","pizzahut.co.il"],
+ ["mcdonalds","מקדונלד'ס","McDonald's Israel","food","#da291c","mcdonalds.co.il"],
+ ["burgerking","בורגר קינג","Burger King Israel","food","#d62300","burgerking.co.il"],
+ ["yango","יאנגו","Yango","food","#ff3d00","yango.com"],
+ ["gett","גט","Gett","food","#1a1a1a","gett.com"]
+];
+const CATS=[["all","הכל"],["fav","מועדפים"],["intl","אתרים בחו״ל"],["il","חנויות בארץ"],["food","אוכל ומשלוחים"]];
+const HINTS=["נעלי ספורט","אוזניות","טיסות","מלונות באילת","סושי"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let cat=ls.get("cp_cat","all"),favs=ls.get("cp_favs",[]),current=null,sample=null,ctrl=null;
 
-    <header>
-        <h1>תמר בירנבאום</h1>
-        <p>צילום מקצועי</p>
-    </header>
+function g(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
+function today(){const d=new Date();return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()}
 
-    <section>
-        <h2>צילומי חוץ</h2>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600" alt="חוץ">
-        </div>
+function renderTabs(){
+ $("#tabs").innerHTML=CATS.map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
+}
+function renderGrid(){
+ const f=$("#flt").value.trim().toLowerCase();
+ const list=STORES.filter(s=>(cat==="all"||(cat==="fav"?favs.includes(s[0]):s[3]===cat))&&(!f||(s[1]+" "+s[2]).toLowerCase().includes(f)));
+ $("#grid").innerHTML=list.length?list.map(s=>`<button class="store" data-id="${s[0]}" aria-current="${current&&current.id===s[0]}">
+  <span class="logo" style="background:${s[4]}">${esc(s[2].replace(/[^A-Za-z0-9]/g,"").slice(0,2)||s[1].slice(0,1))}</span>
+  <span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></span></button>`).join(""):`<p class="meta">${cat==="fav"?"עוד אין מועדפים. סמנו ★ ליד חנות כדי לשמור אותה כאן.":"לא נמצאה חנות כזו. נסו את החיפוש החופשי למעלה."}</p>`;
+}
+function linksFor(name,en,domain){
+ const L=[[g(`קוד קופון ${name} ${new Date().getFullYear()}`),"גוגל: קוד קופון "+name],[g(`${en} coupon code promo`),"Google: "+en+" coupon"]];
+ if(domain)L.unshift(["https://"+domain,"לאתר "+name]);
+ L.push([g(`${en} site:reddit.com coupon`),"Reddit"]);
+ return `<div class="links">${L.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>`;
+}
+function head(t){
+ const s=t.store;
+ const fav=s&&favs.includes(s[0]);
+ return `<div style="display:flex;align-items:start;justify-content:space-between;gap:8px">
+  <div><h2>${esc(t.title)}</h2><p class="meta">${esc(t.sub)}</p></div>
+  ${s?`<button class="star" id="fav" aria-label="${fav?"הסר ממועדפים":"הוסף למועדפים"}" title="מועדפים">${fav?"★":"☆"}</button>`:""}</div>`;
+}
+function showIntro(){
+ $("#panel").innerHTML=`<div class="empty"><div class="big">%</div><h2 style="color:var(--ink)">איפה קונים היום?</h2>
+ <p>בחרו חנות מהרשימה או הקלידו בחיפוש החופשי. נחפש ברשת קופונים שעדיין בתוקף ונציג אותם כאן.</p></div>
+ <p class="note">הקופונים נאספים מאתרים ציבוריים ברשת. לפעמים קוד כבר פג או מוגבל ללקוחות חדשים, לכן תמיד בדקו בקופה לפני תשלום.</p>`;
+}
+function couponHTML(c){
+ const amt=esc(c.discount||"מבצע");
+ const facts=[c.minSpend&&("מינימום: "+c.minSpend),c.maxDiscount&&("עד: "+c.maxDiscount),c.expires&&("בתוקף עד: "+c.expires),c.who&&c.who,c.region&&c.region].filter(Boolean);
+ const url=typeof c.sourceUrl==="string"&&/^https?:\/\//.test(c.sourceUrl)?c.sourceUrl:"";
+ return `<article class="coupon"><div class="amt">${amt}<small>${esc(c.kind==="code"?"קוד קופון":"הנחה אוטומטית")}</small></div>
+ <div class="body"><h3>${esc(c.title||"")}</h3>
+ ${facts.length?`<div class="facts">${facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>`:""}
+ ${c.conditions?`<div style="font-size:14px">${esc(c.conditions)}</div>`:""}
+ ${c.code?`<div class="code"><kbd>${esc(c.code)}</kbd><button class="copy" data-code="${esc(c.code)}">העתק</button></div>`:""}
+ ${url?`<div class="src">מקור: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(c.sourceName||new URL(url).hostname)}</a></div>`:""}
+ </div></article>`;
+}
+function showResults(t,data,cached){
+ const list=Array.isArray(data.coupons)?data.coupons:[];
+ const codes=list.filter(c=>c.code).length;
+ $("#panel").innerHTML=head({...t,sub:list.length?`נמצאו ${list.length} הצעות, מתוכן ${codes} קודי קופון`+(cached?" · מהזיכרון":""):"לא נמצאו קופונים פעילים"})+
+  `<div class="actions"><button class="ghost" id="again">חפש שוב עכשיו</button></div>`+
+  (data.tip?`<p style="background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0 0"><b>טיפ:</b> ${esc(data.tip)}</p>`:"")+
+  (list.length?list.map(couponHTML).join(""):`<div class="empty"><p>לא מצאנו קוד פעיל כרגע. נסו את הקישורים למטה או חזרו בעוד כמה ימים.</p></div>`)+
+  `<div class="sec">לחפש בעצמכם</div>`+linksFor(t.name,t.en,t.domain)+
+  `<p class="note">נמצא בחיפוש ברשת ב-${esc(data.when||today())}. קופונים יכולים לפוג או להיות מוגבלים, בדקו בקופה לפני תשלום.</p>`;
+}
+function showNoAI(t){
+ $("#panel").innerHTML=head({...t,sub:"החיפוש האוטומטי לא זמין בתצוגה הזו"})+
+ `<p>אפשר לחפש קופונים ל${esc(t.name)} ישירות בקישורים האלה:</p>`+linksFor(t.name,t.en,t.domain);
+}
+async function search(t,force){
+ current=t;renderGrid();
+ if(window.innerWidth<=900)$("#results").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+ const key="cp_r_"+t.key;
+ const c=ls.get(key,null);
+ if(!force&&c&&Date.now()-c.t<6*3600e3){showResults(t,c.d,true);return}
+ if(!sample){showNoAI(t);return}
+ ctrl?.abort();ctrl=new AbortController();
+ $("#panel").innerHTML=head({...t,sub:"מחפשים קופונים ברחבי הרשת…"})+`<div class="loading"><div class="bar"><i></i></div><p class="meta">סורקים אתרי קופונים, את אתר החנות ורשתות חברתיות. זה לוקח בדרך כלל 20 עד 60 שניות.</p></div>`+linksFor(t.name,t.en,t.domain);
+ const d=new Date().toISOString().slice(0,10);
+ const prompt=`Today is ${d}. Search the web for CURRENTLY VALID discount coupons, promo codes and deals for: "${t.query}".
+${t.store?`This is the store ${t.en} (${t.domain}). Include codes for Israeli shoppers when they exist (e.g. Israel-specific codes, shipping to Israel), plus general/global codes.`:`This is a free-text search by an Israeli shopper. Find coupons from any relevant stores, coupon sites, Google results, social media, etc.`}
+Search several sources (coupon sites, the store's own promotions page, deal forums, Israeli coupon sites). Prefer codes posted or verified recently; skip ones clearly expired before ${d}. Do NOT invent codes: only include codes you actually saw in search results.
+Return ONLY JSON in this shape, all human-readable text in Hebrew (keep codes, store names and currencies as written):
+{"coupons":[{"title":"short Hebrew description incl. store name","kind":"code" or "deal","code":"THE CODE or empty string","discount":"e.g. 20% or ₪50 or $5 or משלוח חינם","minSpend":"e.g. מעל $49 or empty","maxDiscount":"cap or empty","expires":"date or empty","who":"e.g. לקוחות חדשים / כל הלקוחות / באפליקציה בלבד or empty","region":"e.g. ישראל / עולמי or empty","conditions":"short Hebrew conditions","sourceName":"site name","sourceUrl":"https url where found"}],"tip":"one short Hebrew saving tip for this store"}
+Up to 12 coupons, best first (codes before generic deals).`;
+ try{
+  const data=await sample.json(prompt,{webSearch:true,signal:ctrl.signal,modelTier:"default"});
+  data.when=today();
+  if(current!==t)return;
+  ls.set(key,{t:Date.now(),d:data});
+  showResults(t,data,false);
+ }catch(e){
+  if(e&&e.name==="AbortError")return;
+  if(current!==t)return;
+  const msg=e?.code==="rate_limited"?"הגעתם למגבלת החיפושים לעכשיו. נסו שוב בעוד כמה דקות.":e?.code==="not_granted"?"החיפוש האוטומטי לא אושר. אפשר להשתמש בקישורים למטה.":"משהו השתבש בחיפוש. נסו שוב.";
+  $("#panel").innerHTML=head({...t,sub:msg})+`<div class="actions"><button class="ghost" id="again">נסו שוב</button></div>`+linksFor(t.name,t.en,t.domain);
+ }
+}
+function storeTarget(id){
+ const s=STORES.find(x=>x[0]===id);
+ return {key:s[0],store:s,name:s[1],en:s[2],domain:s[5],query:`${s[2]} (${s[1]}) coupon codes / קוד קופון`,title:"קופונים ל"+s[1]+(s[1]!==s[2]?" · "+s[2]:"")};
+}
+function freeTarget(q){
+ return {key:"q_"+q.toLowerCase(),store:null,name:q,en:q,domain:"",query:q,title:"קופונים: "+q};
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),1600)}
 
-        <h2>צילומי משפחה</h2>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600" alt="משפחה">
-        </div>
-
-        <h2>צילומי סטודיו</h2>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1554941427-4c4c23171f11?w=600" alt="סטודיו">
-        </div>
-    </section>
-
+$("#hints").innerHTML=HINTS.map(h=>`<button type="button" data-h="${esc(h)}">${esc(h)}</button>`).join("");
+$("#hints").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){$("#q").value=b.dataset.h;search(freeTarget(b.dataset.h))}});
+$("#sf").addEventListener("submit",e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;const m=STORES.find(s=>s[1]===q||s[2].toLowerCase()===q.toLowerCase());search(m?storeTarget(m[0]):freeTarget(q))});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;ls.set("cp_cat",cat);renderTabs();renderGrid()});
+$("#flt").addEventListener("input",renderGrid);
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)search(storeTarget(b.dataset.id))});
+$("#panel").addEventListener("click",async e=>{
+ const cp=e.target.closest(".copy");
+ if(cp){try{await navigator.clipboard.writeText(cp.dataset.code);cp.textContent="הועתק ✓";toast("הקוד הועתק")}catch{toast("סמנו את הקוד והעתיקו ידנית")}return}
+ if(e.target.closest("#again")&&current)search(current,true);
+ if(e.target.closest("#fav")&&current?.store){const id=current.store[0];favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set("cp_favs",favs);const b=$("#fav");b.textContent=favs.includes(id)?"★":"☆";renderGrid();toast(favs.includes(id)?"נוסף למועדפים":"הוסר מהמועדפים")}
+});
+renderTabs();renderGrid();showIntro();
+(async()=>{try{const s=await window.claude?.use?.("sample");if(s){const lim=await s.limits().catch(()=>({}));sample=s;if(lim&&lim.webSearch===false)toast("חיפוש ברשת לא זמין, התוצאות יהיו מוגבלות")}}catch{}})();
+}
+</script>
 </body>
 </html>
